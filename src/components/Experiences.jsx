@@ -1,6 +1,7 @@
 import { useFetch } from '../hooks/useFetch';
 import { portfolioApi } from '../services/api';
 import { useLang } from '../context/LangContext';
+import BackButton from './BackButton';
 import './Experiences.css';
 
 export default function Experiences() {
@@ -15,6 +16,7 @@ export default function Experiences() {
 
   return (
     <section id="experiences" className="section">
+      <BackButton />
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

@@ -11,20 +11,23 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import LoginPage from './pages/Login'
 import AdminPage from './pages/Admin'
+import { NavigationProvider, useNavigation } from './context/NavigationContext'
 
 function Home() {
+  const { currentView } = useNavigation()
+
   return (
     <>
       <Navbar />
       <main>
-        <Hero />
-        <About />
-        <Experiences />
-        <Education />
-        <Skills />
-        <Projects />
-        <Languages />
-        <Contact />
+        {currentView === 'hero' && <Hero />}
+        {currentView === 'about' && <About />}
+        {currentView === 'experiences' && <Experiences />}
+        {currentView === 'education' && <Education />}
+        {currentView === 'skills' && <Skills />}
+        {currentView === 'projects' && <Projects />}
+        {currentView === 'languages' && <Languages />}
+        {currentView === 'contact' && <Contact />}
       </main>
       <Footer />
     </>
@@ -33,10 +36,12 @@ function Home() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/admin" element={<AdminPage />} />
-    </Routes>
+    <NavigationProvider>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+      </Routes>
+    </NavigationProvider>
   )
 }

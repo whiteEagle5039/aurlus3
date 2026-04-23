@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useFetch } from '../hooks/useFetch';
 import { portfolioApi } from '../services/api';
 import { useLang } from '../context/LangContext';
+import BackButton from './BackButton';
 import './Projects.css';
 
 const STATUS_COLORS = {
@@ -43,6 +44,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section">
+      <BackButton />
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

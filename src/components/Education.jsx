@@ -1,6 +1,7 @@
 import { useFetch } from '../hooks/useFetch';
 import { portfolioApi } from '../services/api';
 import { useLang } from '../context/LangContext';
+import BackButton from './BackButton';
 import './Education.css';
 
 export default function Education() {
@@ -34,6 +35,7 @@ export default function Education() {
 
   return (
     <section id="education" className="section">
+      <BackButton />
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

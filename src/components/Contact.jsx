@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useFetch } from '../hooks/useFetch';
 import { portfolioApi } from '../services/api';
 import { useLang } from '../context/LangContext';
+import BackButton from './BackButton';
 import './Contact.css';
 
 export default function Contact() {
@@ -65,6 +66,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section">
+      <BackButton />
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react';
 import { useFetch } from '../hooks/useFetch';
 import { portfolioApi } from '../services/api';
 import { useLang } from '../context/LangContext';
+import { useNavigation } from '../context/NavigationContext';
 import './Hero.css';
 
 export default function Hero() {
   const { locale } = useLang();
+  const { navigateTo } = useNavigation();
   const { data } = useFetch(() => portfolioApi.getProfile(locale), [locale]);
   const profile = data?.data;
   const cursorRef = useRef(null);
@@ -29,11 +31,11 @@ export default function Hero() {
   );
 
   const quickLinks = [
-    { href: '#about', label: locale === 'fr' ? 'Profil' : 'Profile', tone: 'lavender' },
-    { href: '#experiences', label: locale === 'fr' ? 'Parcours' : 'Journey', tone: 'ink' },
-    { href: '#projects', label: locale === 'fr' ? 'Projets' : 'Projects', tone: 'violet' },
-    { href: '#contact', label: locale === 'fr' ? 'Contact' : 'Contact', tone: 'sky' },
-    { href: '#skills', label: locale === 'fr' ? 'Competences' : 'Skills', tone: 'gold' },
+    { view: 'about', label: locale === 'fr' ? 'Profil' : 'Profile', tone: 'lavender' },
+    { view: 'experiences', label: locale === 'fr' ? 'Parcours' : 'Journey', tone: 'ink' },
+    { view: 'projects', label: locale === 'fr' ? 'Projets' : 'Projects', tone: 'violet' },
+    { view: 'contact', label: locale === 'fr' ? 'Contact' : 'Contact', tone: 'sky' },
+    { view: 'skills', label: locale === 'fr' ? 'Competences' : 'Skills', tone: 'gold' },
   ];
 
   return (
@@ -71,9 +73,13 @@ export default function Hero() {
 
           <div className="hero__pills">
             {quickLinks.map(link => (
-              <a key={link.href} href={link.href} className={`hero__pill hero__pill--${link.tone}`}>
+              <button
+                key={link.view}
+                onClick={() => navigateTo(link.view)}
+                className={`hero__pill hero__pill--${link.tone}`}
+              >
                 {link.label}
-              </a>
+              </button>
             ))}
           </div>
 
@@ -113,10 +119,10 @@ export default function Hero() {
         </div>
       </div>
 
-      <a href="#about" className="hero__scroll">
+      <button onClick={() => navigateTo('about')} className="hero__scroll" style={{ border: 'none', background: 'none', cursor: 'pointer' }}>
         <div className="hero__scroll-icon" />
         <span>{locale === 'fr' ? 'Decouvrir' : 'Explore'}</span>
-      </a>
+      </button>
     </section>
   );
 }

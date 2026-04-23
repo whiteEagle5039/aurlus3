@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useFetch } from '../hooks/useFetch';
 import { portfolioApi } from '../services/api';
 import { useLang } from '../context/LangContext';
+import BackButton from './BackButton';
 import './Skills.css';
 
 export default function Skills() {
@@ -31,6 +32,7 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section">
+      <BackButton />
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>
