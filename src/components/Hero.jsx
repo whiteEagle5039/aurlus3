@@ -66,7 +66,7 @@ export default function Hero() {
 
           <h1 className="hero__name">
             <span className="hero__name-lead">{intro}</span>
-            <span>{locale === 'fr' ? ' un peu sur moi :' : ' a bit about me:'}</span>
+            <span className="hero__name-subtitle">{locale === 'fr' ? ' un peu sur moi :' : ' a bit about me:'}</span>
           </h1>
 
           <div className="hero__pills">
