@@ -35,7 +35,7 @@ export default function Education() {
 
   return (
     <section id="education" className="section">
-      <BackButton />
+       
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

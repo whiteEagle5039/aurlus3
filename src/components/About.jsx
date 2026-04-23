@@ -34,7 +34,7 @@ export default function About() {
 
   return (
     <section id="about" className="section">
-      <BackButton />
+       
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

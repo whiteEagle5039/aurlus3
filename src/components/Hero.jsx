@@ -7,7 +7,7 @@ import './Hero.css';
 
 export default function Hero() {
   const { locale } = useLang();
-  const { navigateTo } = useNavigation();
+  const { currentView, navigateTo } = useNavigation();
   const { data } = useFetch(() => portfolioApi.getProfile(locale), [locale]);
   const profile = data?.data;
   const cursorRef = useRef(null);
@@ -76,7 +76,7 @@ export default function Hero() {
               <button
                 key={link.view}
                 onClick={() => navigateTo(link.view)}
-                className={`hero__pill hero__pill--${link.tone}`}
+                className={`hero__pill hero__pill--${link.tone} ${currentView === link.view ? 'is-active' : ''}`}
               >
                 {link.label}
               </button>

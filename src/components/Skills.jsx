@@ -32,7 +32,7 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section">
-      <BackButton />
+       
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

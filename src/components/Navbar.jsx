@@ -2,17 +2,18 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LangContext';
+import { useNavigation } from '../context/NavigationContext';
 import { useFetch } from '../hooks/useFetch';
 import { portfolioApi } from '../services/api';
 import './Navbar.css';
 
 const LINKS = [
-  { href: '#hero', fr: 'Accueil', en: 'Home' },
-  { href: '#about', fr: 'A propos', en: 'About' },
-  { href: '#experiences', fr: 'Experiences', en: 'Experience' },
-  { href: '#skills', fr: 'Competences', en: 'Skills' },
-  { href: '#projects', fr: 'Projets', en: 'Projects' },
-  { href: '#contact', fr: 'Contact', en: 'Contact' },
+  { view: 'hero', fr: 'Accueil', en: 'Home' },
+  { view: 'about', fr: 'A propos', en: 'About' },
+  { view: 'experiences', fr: 'Experiences', en: 'Experience' },
+  { view: 'skills', fr: 'Competences', en: 'Skills' },
+  { view: 'projects', fr: 'Projets', en: 'Projects' },
+  { view: 'contact', fr: 'Contact', en: 'Contact' },
 ];
 
 export default function Navbar() {
@@ -20,6 +21,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { isAdmin, logout } = useAuth();
   const { locale, toggle } = useLang();
+  const { navigateTo, currentView } = useNavigation();
   const location = useLocation();
   const { data } = useFetch(() => portfolioApi.getProfile(locale), [locale]);
   const profile = data?.data;
@@ -82,11 +84,15 @@ export default function Navbar() {
 
           {isHome && (
             <ul className="navbar__links">
-              {LINKS.map((link, index) => (
-                <li key={link.href} className="navbar__links-item">
-                  <a href={link.href} className={`navbar__link ${index === 0 ? 'navbar__link--active' : ''}`}>
+              {LINKS.map((link) => (
+                <li key={link.view} className="navbar__links-item">
+                  <button
+                    onClick={() => navigateTo(link.view)}
+                    className={`navbar__link ${currentView === link.view ? 'navbar__link--active' : ''}`}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                  >
                     {locale === 'fr' ? link.fr : link.en}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -97,14 +103,17 @@ export default function Navbar() {
       {isHome && (
         <div className={`mobile-menu ${open ? 'mobile-menu--open' : ''}`}>
           {LINKS.map(link => (
-            <a
-              key={link.href}
-              href={link.href}
+            <button
+              key={link.view}
+              onClick={() => {
+                navigateTo(link.view);
+                setOpen(false);
+              }}
               className="mobile-menu__link"
-              onClick={() => setOpen(false)}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', width: '100%', textAlign: 'left', padding: 'inherit' }}
             >
               {locale === 'fr' ? link.fr : link.en}
-            </a>
+            </button>
           ))}
         </div>
       )}

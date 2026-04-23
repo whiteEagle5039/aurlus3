@@ -16,7 +16,7 @@ export default function Experiences() {
 
   return (
     <section id="experiences" className="section">
-      <BackButton />
+       
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

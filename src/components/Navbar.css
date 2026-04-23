@@ -92,9 +92,12 @@
 }
 
 .navbar__link--active {
-  background: linear-gradient(180deg, #29aae1 0%, #157bb8 100%);
-  color: #fff;
+  background: linear-gradient(180deg, #30b4ee 0%, #1d93cf 54%, #1177b8 100%);
+  color: #1f3f67;
   border-right-color: rgba(11, 69, 107, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(11, 69, 107, 0.55),
+    inset 0 -8px 14px rgba(7, 77, 126, 0.14);
 }
 
 .navbar__actions {

@@ -44,7 +44,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section">
-      <BackButton />
+       
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

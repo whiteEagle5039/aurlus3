@@ -66,7 +66,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section">
-      <BackButton />
+       
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>

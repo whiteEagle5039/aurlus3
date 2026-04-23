@@ -16,7 +16,7 @@ export default function Languages() {
 
   return (
     <section id="languages" className="section section--alt">
-      <BackButton />
+       
       <div className="container">
         <div className="section-header">
           <div className="section-tag">{t.tag}</div>
