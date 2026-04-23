@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp api.js src/services/api.js)",
+      "Bash(cp AuthContext.jsx src/context/AuthContext.jsx)",
+      "Bash(cp LangContext.jsx src/context/LangContext.jsx)",
+      "Bash(cp useFetch.js src/hooks/useFetch.js)",
+      "Bash(cp index.css src/index.css)",
+      "Bash(curl -s \"https://www.moh-essmat.com/\")",
+      "Bash(curl -L -A \"Mozilla/5.0 \\(X11; Linux x86_64\\)\" https://www.moh-essmat.com/)",
+      "Bash(grep -oP '\\(?:<style|background|color|font-family|font-size|gradient|rgba|rgb|#[0-9a-fA-F]{3,6}\\)[^>]*')",
+      "Bash(grep -oP '--color_\\\\d+:\\\\s*[^;]*')"
+    ]
+  }
+}
