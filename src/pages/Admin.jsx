@@ -49,7 +49,20 @@ export default function AdminPage() {
         {section === 'educations' && <AdminList title="Formations" fetchFn={adminApi.getEducations} fields={['degree_fr', 'institution', 'start_year', 'end_year']} />}
         {section === 'skills' && <AdminList title="Compétences" fetchFn={adminApi.getSkills} fields={['name_fr', 'category_fr', 'level', 'is_featured']} />}
         {section === 'projects' && <AdminList title="Projets" fetchFn={adminApi.getProjects} fields={['title', 'status', 'is_featured']} />}
-        {section === 'certifications' && <AdminList title="Certifications" fetchFn={adminApi.getCertifications} fields={['name', 'issuer', 'type', 'issue_date']} />}
+        {section === 'certifications' && (
+          <AdminList
+            title="Certifications"
+            fetchFn={adminApi.getCertifications}
+            fields={[
+              { key: 'name_fr', label: 'Nom' },
+              { key: 'issuing_organization', label: 'Organisme' },
+              { key: 'type', label: 'Type' },
+              { key: 'obtained_date', label: 'Date obtention' },
+              { key: 'expiry_date', label: 'Date expiration' },
+              { key: 'certificate_id', label: 'ID certificat' },
+            ]}
+          />
+        )}
         {section === 'languages' && <AdminList title="Langues" fetchFn={adminApi.getLanguages} fields={['name_fr', 'level', 'is_native']} />}
         {section === 'contacts' && <AdminContacts />}
       </main>
@@ -85,14 +98,13 @@ function AdminOverview() {
   const stats = data?.data;
 
   const STAT_CARDS = [
-    { key: 'total_experiences', label: 'Expériences', icon: 'briefcase', color: '#6c63ff' },
-    { key: 'total_educations', label: 'Formations', icon: 'graduation-cap', color: '#06b6d4' },
-    { key: 'total_certifications', label: 'Certifications', icon: 'certificate', color: '#10b981' },
-    { key: 'total_skills', label: 'Compétences', icon: 'code', color: '#f59e0b' },
-    { key: 'total_projects', label: 'Projets', icon: 'folder', color: '#ec4899' },
-    { key: 'total_languages', label: 'Langues', icon: 'globe', color: '#8b5cf6' },
-    { key: 'unread_messages', label: 'Msgs non lus', icon: 'envelope', color: '#ef4444' },
-    { key: 'total_messages', label: 'Total messages', icon: 'comments', color: '#64748b' },
+    { key: 'completion_percentage', label: 'Profil complété', icon: 'chart-pie', color: '#6c63ff', suffix: '%' },
+    { key: 'completed_required', label: 'Champs requis', icon: 'check-circle', color: '#10b981', custom: `${stats?.completed_required ?? 0}/${stats?.total_required ?? 0}` },
+    { key: 'completed_optional', label: 'Champs optionnels', icon: 'star', color: '#f59e0b', custom: `${stats?.completed_optional ?? 0}/${stats?.total_optional ?? 0}` },
+    { key: 'age', label: 'Âge', icon: 'birthday-cake', color: '#ec4899' },
+    { key: 'has_profile_photo', label: 'Photo de profil', icon: 'image', color: '#06b6d4', format: (v) => v ? '✅' : '❌' },
+    { key: 'has_cover_photo', label: 'Photo de couverture', icon: 'image', color: '#8b5cf6', format: (v) => v ? '✅' : '❌' },
+    { key: 'has_social_links', label: 'Liens sociaux', icon: 'share-alt', color: '#64748b', format: (v) => v ? '✅' : '❌' },
   ];
 
   return (
@@ -108,7 +120,9 @@ function AdminOverview() {
                 <i className={`fas fa-${c.icon}`} />
               </div>
               <div>
-                <div className="admin-stat-value">{stats[c.key] ?? 0}</div>
+                <div className="admin-stat-value">
+                  {c.custom ?? `${c.format ? c.format(stats[c.key]) : stats[c.key] ?? 0}${c.suffix ?? ''}`}
+                </div>
                 <div className="admin-stat-label">{c.label}</div>
               </div>
             </div>
@@ -124,13 +138,23 @@ function AdminList({ title, fetchFn, fields }) {
   const { data, loading, refetch } = useFetch(fetchFn, []);
   const items = data?.data || [];
 
-  const formatValue = (v) => {
+  const formatValue = (v, key) => {
     if (typeof v === 'boolean') return v ? '✅' : '❌';
     if (v === null || v === undefined) return '—';
+    if (key && /_date$/.test(key)) {
+      const date = new Date(v);
+      if (!Number.isNaN(date.getTime())) {
+        return date.toLocaleDateString('fr-FR');
+      }
+    }
     return String(v);
   };
 
-  const fieldLabel = (f) => f.replace(/_fr|_en/g, '').replace(/_/g, ' ');
+  const fieldKey = (field) => typeof field === 'string' ? field : field.key;
+  const fieldLabel = (field) => {
+    if (typeof field === 'object' && field.label) return field.label;
+    return field.replace(/_fr|_en/g, '').replace(/_/g, ' ');
+  };
 
   return (
     <div>
@@ -149,7 +173,7 @@ function AdminList({ title, fetchFn, fields }) {
             <thead>
               <tr>
                 <th>#</th>
-                {fields.map(f => <th key={f}>{fieldLabel(f)}</th>)}
+                {fields.map(field => <th key={fieldKey(field)}>{fieldLabel(field)}</th>)}
                 <th>Actif</th>
               </tr>
             </thead>
@@ -160,9 +184,12 @@ function AdminList({ title, fetchFn, fields }) {
                 items.map((item, i) => (
                   <tr key={item.id}>
                     <td className="admin-table-id">{i + 1}</td>
-                    {fields.map(f => (
-                      <td key={f}>{formatValue(item[f])}</td>
-                    ))}
+                    {fields.map(field => {
+                      const key = fieldKey(field);
+                      return (
+                        <td key={key}>{formatValue(item[key], key)}</td>
+                      );
+                    })}
                     <td>{item.is_active !== undefined ? (item.is_active ? '✅' : '❌') : '—'}</td>
                   </tr>
                 ))

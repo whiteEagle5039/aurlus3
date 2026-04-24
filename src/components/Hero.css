@@ -6,7 +6,7 @@
   padding: 260px 0 80px;
   position: relative;
   background-color: rgba(228, 239, 253, 0.74);
-  background-image: url('/background.png');
+  background-image: url('/assets/images/background.png');
   background-attachment: fixed;
   background-size: auto;
   background-repeat: repeat;
