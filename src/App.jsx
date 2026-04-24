@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -12,9 +13,29 @@ import Footer from './components/Footer'
 import LoginPage from './pages/Login'
 import AdminPage from './pages/Admin'
 import { NavigationProvider, useNavigation } from './context/NavigationContext'
+import { useLang } from './context/LangContext'
+import { useFetch } from './hooks/useFetch'
+import { portfolioApi } from './services/api'
 
 function Home() {
   const { currentView } = useNavigation()
+  const { locale } = useLang()
+  const { data } = useFetch(() => portfolioApi.getProfile(locale), [locale])
+  const profile = data?.data
+
+  useEffect(() => {
+    if (!profile?.profile_photo) return
+
+    let favicon = document.querySelector("link[rel~='icon']")
+    if (!favicon) {
+      favicon = document.createElement('link')
+      favicon.setAttribute('rel', 'icon')
+      document.head.appendChild(favicon)
+    }
+
+    favicon.setAttribute('href', profile.profile_photo)
+    favicon.setAttribute('type', 'image/png')
+  }, [profile?.profile_photo])
 
   return (
     <>
