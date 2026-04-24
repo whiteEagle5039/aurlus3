@@ -8,15 +8,19 @@ const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
 // Helper fetch avec gestion d'erreurs
 async function apiFetch(endpoint, options = {}) {
   const token = localStorage.getItem('auth_token');
+  const isFormData = options.body instanceof FormData;
   const headers = {
     'Accept': 'application/json',
-    'Content-Type': 'application/json',
     ...(token && { Authorization: `Bearer ${token}` }),
     ...options.headers,
   };
+  if (!isFormData) {
+    headers['Content-Type'] = headers['Content-Type'] || 'application/json';
+  }
 
   const res = await fetch(`${BASE_URL}${endpoint}`, { ...options, headers });
-  const data = await res.json();
+  const contentType = res.headers.get('content-type') || '';
+  const data = contentType.includes('application/json') ? await res.json() : null;
 
   if (!res.ok) {
     throw { status: res.status, ...data };
@@ -119,12 +123,16 @@ export const adminApi = {
   // Profile
   getProfile: () => apiFetch(`/admin/profile`),
   createProfile: (payload) =>
-    apiFetch(`/admin/profile`, { method: 'POST', body: JSON.stringify(payload) }),
+    apiFetch(`/admin/profile`, { method: 'POST', body: payload instanceof FormData ? payload : JSON.stringify(payload) }),
   updateProfile: (id, payload) =>
-    apiFetch(`/admin/profile/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+    apiFetch(`/admin/profile/${id}`, { method: 'POST', body: payload instanceof FormData ? withMethodOverride(payload, 'PUT') : JSON.stringify(payload) }),
   getProfileStats: () => apiFetch(`/admin/profile/stats`),
   toggleProfileStatus: (id) =>
     apiFetch(`/admin/profile/${id}/toggle-status`, { method: 'PATCH' }),
+  deleteProfilePhoto: (id) =>
+    apiFetch(`/admin/profile/${id}/profile-photo`, { method: 'DELETE' }),
+  deleteCoverPhoto: (id) =>
+    apiFetch(`/admin/profile/${id}/cover-photo`, { method: 'DELETE' }),
 
   // Experiences
   getExperiences: (activeOnly) =>
@@ -201,6 +209,8 @@ export const adminApi = {
     apiFetch(`/admin/projects/${id}`, { method: 'DELETE' }),
   toggleProject: (id) =>
     apiFetch(`/admin/projects/${id}/toggle-status`, { method: 'PATCH' }),
+  toggleFeaturedProject: (id) =>
+    apiFetch(`/admin/projects/${id}/toggle-featured`, { method: 'PATCH' }),
   getProjectsStats: () => apiFetch(`/admin/projects/stats`),
 
   // Contacts
@@ -211,3 +221,8 @@ export const adminApi = {
 };
 
 export default { portfolioApi, authApi, adminApi };
+
+function withMethodOverride(formData, method) {
+  formData.append('_method', method);
+  return formData;
+}
