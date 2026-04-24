@@ -19,14 +19,14 @@
   display: grid;
   grid-template-columns: minmax(300px, 430px) 1fr;
   gap: 88px;
-  align-items: center;
+  align-items: flex-start;
   padding: 40px 0 60px;
 }
 
 .hero__portrait {
   display: flex;
   justify-content: center;
-  margin-top: -100px;
+  margin-top: 100px;
 }
 
 .hero__portrait-shell {
@@ -47,12 +47,13 @@
 .hero__avatar-wrap {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   width: 420px;
   height: 420px;
   z-index: 1;
   margin-top: -60px;
+  padding-top: 20px;
 }
 
 .hero__eyebrow {

@@ -49,14 +49,13 @@ export default function Skills() {
           >
             {t.all}
           </button>
-          {categories.map(cat => (
+          {categories.map((cat, idx) => (
             <button
-              key={cat.id}
-              className={`skills__filter-btn ${activeCategory === cat.name ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat.name)}
+              key={idx}
+              className={`skills__filter-btn ${activeCategory === cat ? 'active' : ''}`}
+              onClick={() => setActiveCategory(cat)}
             >
-              {cat.name}
-              <span className="skills__filter-count">{cat.count}</span>
+              {cat}
             </button>
           ))}
         </div>
