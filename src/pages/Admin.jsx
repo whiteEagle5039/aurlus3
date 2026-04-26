@@ -1416,12 +1416,12 @@ function sanitizeProfilePayload(values) {
 function buildProfilePayload(values, files = {}) {
   const payload = sanitizeProfilePayload(values);
   const hasFiles = files.profilePhotoFile || files.coverPhotoFile;
+  const { profile_photo, cover_photo, ...payloadWithoutPhotoPaths } = payload;
 
-  if (!hasFiles) return payload;
+  if (!hasFiles) return payloadWithoutPhotoPaths;
 
   const formData = new FormData();
-  Object.entries(payload).forEach(([key, value]) => {
-    if (key === 'profile_photo' || key === 'cover_photo') return;
+  Object.entries(payloadWithoutPhotoPaths).forEach(([key, value]) => {
     if (value !== null && value !== undefined && value !== '') {
       formData.append(key, typeof value === 'boolean' ? String(value ? 1 : 0) : String(value));
     } else if (typeof value === 'boolean') {

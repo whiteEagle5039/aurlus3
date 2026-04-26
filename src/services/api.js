@@ -125,7 +125,10 @@ export const adminApi = {
   createProfile: (payload) =>
     apiFetch(`/admin/profile`, { method: 'POST', body: payload instanceof FormData ? payload : JSON.stringify(payload) }),
   updateProfile: (id, payload) =>
-    apiFetch(`/admin/profile/${id}`, { method: 'POST', body: payload instanceof FormData ? withMethodOverride(payload, 'PUT') : JSON.stringify(payload) }),
+    apiFetch(`/admin/profile/${id}`, {
+      method: payload instanceof FormData ? 'POST' : 'PUT',
+      body: payload instanceof FormData ? withMethodOverride(payload, 'PUT') : JSON.stringify(payload),
+    }),
   getProfileStats: () => apiFetch(`/admin/profile/stats`),
   toggleProfileStatus: (id) =>
     apiFetch(`/admin/profile/${id}/toggle-status`, { method: 'PATCH' }),
@@ -223,6 +226,11 @@ export const adminApi = {
 export default { portfolioApi, authApi, adminApi };
 
 function withMethodOverride(formData, method) {
+  if (formData.has('_method')) {
+    formData.set('_method', method);
+    return formData;
+  }
+
   formData.append('_method', method);
   return formData;
 }
